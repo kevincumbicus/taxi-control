@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b35">
+<meta name="description" content="Control personal de jornadas, ingresos y gastos de taxi.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Taxi · Control de jornadas</title>
+<style>
+:root{--green:#123b35;--green2:#1d5b4f;--cream:#f4f6f2;--ink:#17231f;--muted:#66736d;--line:#dce4de;--white:#fff;--red:#a63838}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:3;box-shadow:0 3px 12px #0001}
+header h1{font-size:21px;margin:0 0 4px}header p{font-size:12px;margin:0;color:#d4e5dc}
+nav{display:flex;gap:7px;margin-top:16px;overflow:auto}nav button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:20px;padding:8px 13px;font-size:13px;white-space:nowrap}nav button.active{background:white;color:var(--green);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px 14px 90px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 6px #00004}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cfd9d2;background:#fff;border-radius:10px;padding:11px;font:inherit;font-size:15px;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:white;font-weight:700;font-size:14px;width:100%;margin-top:12px}.btn.secondary{background:#e8eee9;color:var(--green)}.btn.danger{background:#f8e9e9;color:var(--red)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:13px;background:#edf3ee;border-radius:12px}.metric span{display:block;font-size:11px;color:var(--muted)}.metric strong{font-size:21px;display:block;margin-top:3px}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}.itemtop{display:flex;justify-content:space-between;gap:8px}.item strong{font-size:14px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{font-size:11px;background:#e6f0e9;color:var(--green);padding:4px 8px;border-radius:12px}
+.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.45}.empty{text-align:center;padding:24px;color:var(--muted)}.actions{display:flex;gap:8px}.actions .btn{flex:1}
+@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🚕 Taxi · Control de jornadas</h1>
+<p>Registra turnos, recaudación, gastos y reparto</p>
+<nav>
+<button class="active" data-tab="registro">Nueva jornada</button>
+<button data-tab="resumen">Resumen</button>
+<button data-tab="historial">Historial</button>
+<button data-tab="datos">Copias y datos</button>
+</nav>
+</header>
+<main>
+<section id="registro">
+<div class="panel">
+<h2>Registrar jornada</h2>
+<form id="shiftForm">
+<div class="grid">
+<div><label for="date">Fecha</label><input id="date" type="date" required></div>
+<div><label for="license">Licencia / coche</label><select id="license"><option>579</option><option>2423</option><option>Otro</option></select></div>
+<div><label for="start">Hora de inicio</label><input id="start" type="time" value="07:00" required></div>
+<div><label for="end">Hora de fin</label><input id="end" type="time" value="15:00" required></div>
+<div><label for="revenue">Recaudación total (€)</label><input id="revenue" type="number" min="0" step=".01" placeholder="0,00" required></div>
+<div><label for="cash">Efectivo (€)</label><input id="cash" type="number" min="0" step=".01" placeholder="0,00"></div>
+<div><label for="card">Tarjeta (€)</label><input id="card" type="number" min="0" step=".01" placeholder="0,00"></div>
+<div><label for="km">Kilómetros</label><input id="km" type="number" min="0" step=".1" placeholder="0"></div>
+<div><label for="expense">Gastos del turno (€)</label><input id="expense" type="number" min="0" step=".01" placeholder="0,00"></div>
+<div><label for="share">Tu porcentaje (%)</label><input id="share" type="number" min="0" max="100" step=".1" value="40"></div>
+<div class="full"><label for="notes">Notas</label><textarea id="notes" placeholder="Observaciones, incidencias, etc."></textarea></div>
+</div>
+<div class="metrics" style="margin-top:14px">
+<div class="metric"><span>Horas trabajadas</span><strong id="hoursLive">8 h</strong></div>
+<div class="metric"><span>Tu parte</span><strong id="shareLive">€0,00</strong></div>
+<div class="metric"><span>Después de gastos</span><strong id="netLive">€0,00</strong></div>
+<div class="metric"><span>Parte propietario</span><strong id="ownerLive">€0,00</strong></div>
+</div>
+<button class="btn" type="submit">Guardar jornada</button>
+<button class="btn secondary" type="button" id="clearForm">Limpiar formulario</button>
+<p class="hint">Los datos se guardan en este dispositivo y navegador. No se sincronizan con otros móviles.</p>
+</form>
+</div>
+</section>
+<section id="resumen" class="hidden">
+<div class="panel"><h2>Resumen del mes</h2><div class="grid"><div><label>Mes</label><input type="month" id="monthPick"></div><div><label>Filtrar licencia</label><select id="licensePick"><option value="Todas">Todas</option><option>579</option><option>2423</option><option>Otro</option></select></div></div>
+<div class="metrics" id="summaryMetrics" style="margin-top:14px"></div></div>
+<div class="panel"><h2>Por licencia</h2><div id="byLicense"></div></div>
+</section>
+<section id="historial" class="hidden"><div class="panel"><h2>Jornadas guardadas</h2><div class="grid"><div><label>Mes</label><input type="month" id="historyMonth"></div><div><label>Licencia</label><select id="historyLicense"><option value="Todas">Todas</option><option>579</option><option>2423</option><option>Otro</option></select></div></div><div id="historyList" style="margin-top:12px"></div></div></section>
+<section id="datos" class="hidden">
+<div class="panel"><h2>Copia de seguridad</h2><p class="hint">Exporta tus registros a un archivo JSON para guardarlos o pasarlos manualmente a otro dispositivo. Cada dispositivo conserva su propia base de datos.</p><button class="btn" id="backup">Descargar copia JSON</button><label style="margin-top:15px">Restaurar una copia JSON</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn secondary" id="restore">Importar copia</button></div>
+<div class="panel"><h2>Exportar a Excel / hojas de cálculo</h2><p class="hint">Descarga el historial en formato CSV, compatible con Excel y Google Sheets.</p><button class="btn" id="csv">Descargar CSV</button></div>
+<div class="panel"><h2>Sobre esta app</h2><p class="hint">Taxi · Control de jornadas guarda la información localmente en el navegador de este dispositivo. Si borras los datos del navegador o cambias de móvil, usa una copia de seguridad para recuperarlos.</p><button class="btn danger" id="deleteAll">Borrar todos los registros</button></div>
+</section>
+</main>
+<script>
+const KEY='taxi_jornadas_v1';
+let shifts=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+$('date').value=today();$('monthPick').value=today().slice(0,7);$('historyMonth').value=today().slice(0,7);
+function hours(a,b){if(!a||!b)return 0;let [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let mins=h2*60+m2-(h1*60+m1);if(mins<0)mins+=1440;return mins/60}
+function calc(){let r=+$('revenue').value||0, pct=(+$('share').value||0)/100, ex=+$('expense').value||0;let part=r*pct; $('hoursLive').textContent=hours($('start').value,$('end').value).toFixed(2).replace('.',',')+' h';$('shareLive').textContent=money(part);$('netLive').textContent=money(part-ex);$('ownerLive').textContent=money(r-part)}
+['revenue','share','expense','start','end'].forEach(id=>$(id).addEventListener('input',calc));calc();
+function save(){localStorage.setItem(KEY,JSON.stringify(shifts))}
+$('shiftForm').addEventListener('submit',e=>{e.preventDefault();let rev=+$('revenue').value||0, cash=+$('cash').value||0, card=+$('card').value||0,pct=+$('share').value||0,exp=+$('expense').value||0;
+shifts.push({id:Date.now(),date:$('date').value,license:$('license').value,start:$('start').value,end:$('end').value,revenue:rev,cash,card,km:+$('km').value||0,expense:exp,share:pct,notes:$('notes').value,hours:hours($('start').value,$('end').value),driver:rev*pct/100,net:rev*pct/100-exp,owner:rev-rev*pct/100});
+save();render();alert('Jornada guardada');$('clearForm').click()});
+$('clearForm').addEventListener('click',()=>{$('shiftForm').reset();$('date').value=today();$('start').value='07:00';$('end').value='15:00';$('share').value=40;calc()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['registro','resumen','historial','datos'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));render()});
+['monthPick','licensePick','historyMonth','historyLicense'].forEach(id=>$(id).addEventListener('change',render));
+function filtered(month,lic){return shifts.filter(s=>(!month||s.date.startsWith(month))&&(lic==='Todas'||!lic||s.license===lic)).sort((a,b)=>b.date.localeCompare(a.date))}
+function sum(arr,key){return arr.reduce((n,s)=>n+(+s[key]||0),0)}
+function render(){let arr=filtered($('monthPick').value,$('licensePick').value);$('summaryMetrics').innerHTML=[['Jornadas',arr.length],['Recaudación',money(sum(arr,'revenue'))],['Tu parte',money(sum(arr,'driver'))],['Beneficio tras gastos',money(sum(arr,'net'))],['Horas',sum(arr,'hours').toFixed(1)+' h'],['Gastos',money(sum(arr,'expense'))],['Kilómetros',sum(arr,'km').toLocaleString('es-ES')],['Parte propietario',money(sum(arr,'owner'))]].map(([l,v])=>`<div class="metric"><span>${l}</span><strong>${v}</strong></div>`).join('');
+let lic=['579','2423','Otro'];$('byLicense').innerHTML=lic.map(l=>{let a=arr.filter(s=>s.license===l);return `<div class="item"><div class="itemtop"><strong>Licencia ${l}</strong><span class="pill">${a.length} turnos</span></div><div class="sub">Recaudación ${money(sum(a,'revenue'))} · Tu parte ${money(sum(a,'driver'))} · Neto ${money(sum(a,'net'))} · ${sum(a,'hours').toFixed(1)} h</div></div>`}).join('');
+let hist=filtered($('historyMonth').value,$('historyLicense').value);$('historyList').innerHTML=hist.length?hist.map(s=>`<div class="item"><div class="itemtop"><strong>${s.date} · Licencia ${s.license}</strong><span class="pill">${money(s.revenue)}</span></div><div class="sub">${s.start}–${s.end} · ${(+s.hours).toFixed(2)} h · Tu parte ${money(s.driver)} · Neto ${money(s.net)}</div><div class="sub">Efectivo ${money(s.cash)} · Tarjeta ${money(s.card)} · Gastos ${money(s.expense)} · ${s.km||0} km</div>${s.notes?`<div class="sub">${esc(s.notes)}</div>`:''}<button class="btn danger" onclick="removeShift(${s.id})">Eliminar jornada</button></div>`).join(''):'<div class="empty">No hay jornadas en este filtro.</div>'}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.removeShift=id=>{if(confirm('¿Eliminar esta jornada?')){shifts=shifts.filter(s=>s.id!==id);save();render()}}
+$('backup').onclick=()=>download('taxi-copia-'+today()+'.json',JSON.stringify(shifts,null,2),'application/json');
+$('csv').onclick=()=>{let cols=['date','license','start','end','hours','revenue','cash','card','km','expense','share','driver','net','owner','notes'];let lines=[cols.join(';'),...shifts.map(s=>cols.map(c=>'"'+String(s[c]??'').replace(/"/g,'""')+'"').join(';'))];download('taxi-jornadas-'+today()+'.csv','\ufeff'+lines.join('\n'),'text/csv;charset=utf-8')};
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('restore').onclick=()=>{let f=$('restoreFile').files[0];if(!f)return alert('Selecciona un archivo JSON.');let reader=new FileReader();reader.onload=()=>{try{let incoming=JSON.parse(reader.result);if(!Array.isArray(incoming))throw Error();if(confirm('¿Importar '+incoming.length+' jornadas? Se añadirán a los registros actuales.')){shifts=shifts.concat(incoming);save();render();alert('Copia importada')}}catch(e){alert('El archivo no es una copia válida.')}};reader.readAsText(f)};
+$('deleteAll').onclick=()=>{if(confirm('¿Seguro que quieres borrar TODAS las jornadas de este dispositivo?')){shifts=[];save();render();alert('Registros borrados')}};render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
