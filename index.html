@@ -46,8 +46,8 @@ label{display:block;font-weight:650;color:var(--muted);font-size:14px}input,sele
 <label>Kilómetros<input id="km" type="number" min="0" step=".1" value="0"></label>
 <label>Gasolina (€)<input id="fuel" type="number" min="0" step=".01" value="0"></label>
 <label>Otros gastos (€)<input id="expense" type="number" min="0" step=".01" value="0"></label>
-<label>Porcentaje del conductor (%)<input id="share" type="number" min="0" step=".1" value="40"></label>
-<label>Porcentaje del propietario (%)<input id="ownerShare" type="number" min="0" step=".1" value="60"></label>
+<label>Porcentaje del conductor 40%:<input id="share" type="number" min="0" step=".1" value="40" aria-label="Porcentaje editable del conductor"></label>
+<label>Porcentaje del propietario 60%:<input id="ownerShare" type="number" min="0" step=".1" value="60" aria-label="Porcentaje editable del propietario"></label>
 <label class="full">Notas<textarea id="notes" placeholder="Observaciones, incidencias, etc."></textarea></label>
 </div><div class="metrics"><div class="metric"><small>Horas trabajadas</small><strong id="hours">8 h</strong></div><div class="metric"><small>Parte trabajador (sobre recaudación)</small><strong id="workerPart">€0,00</strong></div><div class="metric"><small>Gastos totales</small><strong id="expenses">€0,00</strong></div><div class="metric"><small>Recaudación + propinas − gastos</small><strong id="net">€0,00</strong></div></div>
 <button class="btn" type="submit">Guardar jornada</button> <button class="btn secondary" type="button" id="clear">Limpiar</button><p class="hint">Se guarda en Firebase y queda sincronizada. El titular puede consultar todas las jornadas; cada conductor ve únicamente las suyas.</p><div id="saveMsg" class="status"></div></form>
