@@ -1,139 +1,93 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#123b35">
-<meta name="description" content="Control personal de jornadas, ingresos y gastos de taxi.">
-
-
-<title>Taxi · Control de jornadas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>Taxi · Control de jornadas</title>
 <style>
-:root{--green:#123b35;--green2:#1d5b4f;--cream:#f4f6f2;--ink:#17231f;--muted:#66736d;--line:#dce4de;--white:#fff;--red:#a63838}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--green);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:3;box-shadow:0 3px 12px #0001}
-header h1{font-size:21px;margin:0 0 4px}header p{font-size:12px;margin:0;color:#d4e5dc}
-nav{display:flex;gap:7px;margin-top:16px;overflow:auto}nav button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:20px;padding:8px 13px;font-size:13px;white-space:nowrap}nav button.active{background:white;color:var(--green);font-weight:700}
-main{max-width:760px;margin:0 auto;padding:16px 14px 90px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 6px #00004}
-h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.full{grid-column:1/-1}
-label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:5px}
-input,select,textarea{width:100%;border:1px solid #cfd9d2;background:#fff;border-radius:10px;padding:11px;font:inherit;font-size:15px;color:var(--ink)}
-textarea{min-height:70px;resize:vertical}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:white;font-weight:700;font-size:14px;width:100%;margin-top:12px}.btn.secondary{background:#e8eee9;color:var(--green)}.btn.danger{background:#f8e9e9;color:var(--red)}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:13px;background:#edf3ee;border-radius:12px}.metric span{display:block;font-size:11px;color:var(--muted)}.metric strong{font-size:21px;display:block;margin-top:3px}
-.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}.itemtop{display:flex;justify-content:space-between;gap:8px}.item strong{font-size:14px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{font-size:11px;background:#e6f0e9;color:var(--green);padding:4px 8px;border-radius:12px}
-.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.45}.empty{text-align:center;padding:24px;color:var(--muted)}.actions{display:flex;gap:8px}.actions .btn{flex:1}
-@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+:root{--green:#123b35;--pale:#eaf1ed;--ink:#17231f;--muted:#66736d;--line:#dce4de;--white:#fff;--red:#a52a2a}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 16px;position:sticky;top:0;z-index:3}
+header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#d4e4dc}
+main{max-width:980px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:16px}nav button{white-space:nowrap;border:1px solid #ffffff50;background:#ffffff16;color:white;padding:11px 16px;border-radius:28px;font-size:15px}
+nav button.active{background:white;color:var(--green);font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 2px 8px #00000005}
+h2{font-size:20px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-weight:650;color:var(--muted);font-size:14px}input,select,textarea{width:100%;margin-top:6px;border:1px solid #cfd9d2;border-radius:12px;padding:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:75px}
+.full{grid-column:1/-1}.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 17px;font-weight:700;font-size:15px}.btn.secondary{background:var(--pale);color:var(--green)}.btn.danger{background:#f8e9e9;color:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.metric{background:var(--pale);padding:14px;border-radius:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:22px}
+.hidden{display:none!important}.hint{font-size:13px;color:var(--muted);line-height:1.45}.entry{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.entryhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}.tag{background:var(--pale);color:var(--green);padding:4px 8px;border-radius:20px;font-size:12px}
+#auth{max-width:460px;margin:35px auto}.status{font-size:13px;margin:8px 0;color:var(--muted)}.status.error{color:var(--red)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}main{padding:10px}.card{padding:15px}.metrics{grid-template-columns:1fr 1fr}header h1{font-size:21px}}
 </style>
 </head>
 <body>
-<header>
-<h1>🚕 Taxi · Control de jornadas</h1>
-<p>Registra turnos, recaudación, gastos y reparto</p>
-<nav>
-<button class="active" data-tab="registro">Nueva jornada</button>
-<button data-tab="resumen">Resumen</button>
-<button data-tab="historial">Historial</button>
-<button data-tab="datos">Copias y datos</button>
-</nav>
-</header>
+<header><div class="topline"><div><h1>🚕 Taxi · Control de jornadas</h1><p>Registra turnos, recaudación, gastos y reparto</p></div><button id="logout" class="btn secondary hidden">Salir</button></div>
+<nav id="tabs" class="hidden"><button data-tab="registro" class="active">Nueva jornada</button><button data-tab="resumen">Resumen</button><button data-tab="historial">Historial</button></nav></header>
 <main>
-<section id="registro">
-<div class="panel">
-<h2>Registrar jornada</h2>
-<form id="shiftForm">
-<div class="grid">
-<div><label for="date">Fecha</label><input id="date" type="date" required></div>
-<div><label for="license">Licencia / coche</label><select id="license"><option>579</option><option>2423</option></select></div>
-<div><label for="driverName">Nombre del conductor</label><input id="driverName" placeholder="Tu nombre" required></div>
-<div><label for="shiftType">Jornada de</label><select id="shiftType"><option value="Propietario">Propietario (yo)</option><option value="Chofer">Chófer</option></select></div>
-<div><label for="start">Hora de inicio</label><input id="start" type="time" value="07:00" required></div>
-<div><label for="end">Hora de fin</label><input id="end" type="time" value="15:00" required></div>
-<div><label for="revenue">Recaudación total (€)</label><input id="revenue" type="number" min="0" step=".01" placeholder="0,00" required></div>
-<div><label for="cash">Efectivo (€)</label><input id="cash" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label for="card">Tarjeta (€)</label><input id="card" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label for="km">Kilómetros</label><input id="km" type="number" min="0" step=".1" placeholder="0"></div>
-<div><label for="fuel">Gasolina (€)</label><input id="fuel" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label for="tips">Propinas (€)</label><input id="tips" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label for="expense">Otros gastos (€)</label><input id="expense" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label for="share">Porcentaje del chófer (%)</label><input id="share" type="number" min="0" max="100" step=".1" value="40"></div>
-<div class="full"><label for="notes">Notas</label><textarea id="notes" placeholder="Observaciones, incidencias, etc."></textarea></div>
-</div>
-<div class="metrics" style="margin-top:14px">
-<div class="metric"><span>Horas trabajadas</span><strong id="hoursLive">8 h</strong></div>
-<div class="metric"><span>Tu parte</span><strong id="shareLive">€0,00</strong></div>
-<div class="metric"><span>Después de gastos</span><strong id="netLive">€0,00</strong></div>
-<div class="metric"><span>Parte propietario</span><strong id="ownerLive">€0,00</strong></div>
-</div>
-<button class="btn" type="submit">Guardar jornada</button>
-<button class="btn secondary" type="button" id="clearForm">Limpiar formulario</button>
-<p class="hint">Cada conductor registra su jornada con su cuenta. El administrador puede consultar todos los registros sincronizados.</p>
-</form>
-</div>
+<section id="auth" class="card">
+<h2>Acceso a la aplicación</h2><p class="hint">Inicia sesión con el correo y contraseña que te haya facilitado el administrador.</p>
+<label>Correo<input id="email" type="email" autocomplete="username" placeholder="tu correo"></label><label style="margin-top:12px">Contraseña<input id="password" type="password" autocomplete="current-password"></label>
+<div style="display:flex;gap:10px;margin-top:15px"><button class="btn" id="login">Iniciar sesión</button><button class="btn secondary" id="register">Crear cuenta</button></div><div id="authMsg" class="status"></div>
 </section>
-<section id="resumen" class="hidden">
-<div class="panel"><h2>Resumen del mes</h2><div class="grid"><div><label>Mes</label><input type="month" id="monthPick"></div><div><label>Filtrar licencia</label><select id="licensePick"><option value="Todas">Todas</option><option>579</option><option>2423</option><option>Otro</option></select></div></div>
-<div class="metrics" id="summaryMetrics" style="margin-top:14px"></div></div>
-<div class="panel"><h2>Por licencia</h2><div id="byLicense"></div></div>
+<section id="app" class="hidden">
+<section id="registro" class="card">
+<h2>Registrar jornada</h2><form id="form"><div class="grid">
+<label>Fecha<input id="date" type="date" required></label>
+<label>Licencia / coche<input id="license" type="text" inputmode="numeric" placeholder="Escribe el número de licencia" required></label>
+<label>Jornada de<select id="shiftFor"><option value="Kevin">Kevin (titular)</option><option value="Conductor">Conductor</option></select></label>
+<label>Nombre del conductor / trabajador<input id="worker" placeholder="Nombre (si corresponde)"></label>
+<label>Hora de inicio<input id="start" type="time" value="07:00" required></label>
+<label>Hora de fin<input id="end" type="time" value="15:00" required></label>
+<label>Recaudación (€)<input id="revenue" type="number" min="0" step=".01" value="0"></label>
+<label>Propinas (€)<input id="tips" type="number" min="0" step=".01" value="0"></label>
+<label>Efectivo (€)<input id="cash" type="number" min="0" step=".01" value="0"></label>
+<label>Tarjeta (€)<input id="card" type="number" min="0" step=".01" value="0"></label>
+<label>Kilómetros<input id="km" type="number" min="0" step=".1" value="0"></label>
+<label>Gasolina (€)<input id="fuel" type="number" min="0" step=".01" value="0"></label>
+<label>Otros gastos (€)<input id="expense" type="number" min="0" step=".01" value="0"></label>
+<label>Porcentaje del conductor (%)<input id="share" type="number" min="0" step=".1" value="40"></label>
+<label>Porcentaje del propietario (%)<input id="ownerShare" type="number" min="0" step=".1" value="60"></label>
+<label class="full">Notas<textarea id="notes" placeholder="Observaciones, incidencias, etc."></textarea></label>
+</div><div class="metrics"><div class="metric"><small>Horas trabajadas</small><strong id="hours">8 h</strong></div><div class="metric"><small>Parte trabajador (sobre recaudación)</small><strong id="workerPart">€0,00</strong></div><div class="metric"><small>Gastos totales</small><strong id="expenses">€0,00</strong></div><div class="metric"><small>Recaudación + propinas − gastos</small><strong id="net">€0,00</strong></div></div>
+<button class="btn" type="submit">Guardar jornada</button> <button class="btn secondary" type="button" id="clear">Limpiar</button><p class="hint">Se guarda en Firebase y queda sincronizada. El titular puede consultar todas las jornadas; cada conductor ve únicamente las suyas.</p><div id="saveMsg" class="status"></div></form>
 </section>
-<section id="historial" class="hidden"><div class="panel"><h2>Jornadas guardadas</h2><div class="grid"><div><label>Mes</label><input type="month" id="historyMonth"></div><div><label>Licencia</label><select id="historyLicense"><option value="Todas">Todas</option><option>579</option><option>2423</option><option>Otro</option></select></div></div><div id="historyList" style="margin-top:12px"></div></div></section>
-<section id="datos" class="hidden">
-<div class="panel"><h2>Copia de seguridad</h2><p class="hint">Exporta tus registros a un archivo JSON para guardarlos o pasarlos manualmente a otro dispositivo. Con sesión iniciada, los registros se sincronizan entre móviles. Puedes descargar una copia adicional.</p><button class="btn" id="backup">Descargar copia JSON</button><label style="margin-top:15px">Restaurar una copia JSON</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn secondary" id="restore">Importar copia</button></div>
-<div class="panel"><h2>Exportar a Excel / hojas de cálculo</h2><p class="hint">Descarga el historial en formato CSV, compatible con Excel y Google Sheets.</p><button class="btn" id="csv">Descargar CSV</button></div>
-<div class="panel"><h2>Sobre esta app</h2><p class="hint">Taxi · Control de jornadas sincroniza tus jornadas en Firebase cuando inicias sesión. También mantiene una copia local y permite exportar una copia de seguridad.</p><button class="btn danger" id="deleteAll">Borrar todos los registros</button></div>
+<section id="resumen" class="card hidden"><h2>Resumen</h2><div class="grid"><label>Mes<input id="month" type="month"></label><label>Licencia (escribe para filtrar)<input id="sumLicense" type="text" placeholder="Todas"></label></div><div class="metrics" id="summaryMetrics"></div></section>
+<section id="historial" class="card hidden"><h2>Historial de jornadas</h2><div class="grid"><label>Mes<input id="histMonth" type="month"></label><label>Licencia (escribe para filtrar)<input id="histLicense" type="text" placeholder="Todas"></label></div><div id="historyList"></div></section>
 </section>
 </main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<div class="panel" id="loginPanel" style="max-width:760px;margin:16px auto;padding:16px">
-<h2>Sincronización en la nube</h2><p class="hint" id="cloudStatus">Inicia sesión para sincronizar las jornadas entre tus móviles.</p>
-<div class="grid"><div class="full"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="Tu correo" /></div><div class="full"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña de Firebase" /></div></div>
-<button class="btn" id="loginBtn" type="button">Iniciar sesión</button><button class="btn secondary" id="registerBtn" type="button">Crear cuenta</button><button class="btn secondary hidden" id="logoutBtn" type="button">Cerrar sesión</button>
-<p class="hint">Administrador: Kevincumbicus23@gmail.com. Los conductores usan su propio correo y solo pueden añadir registros. El administrador ve todas las jornadas.</p></div>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, onSnapshot, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
- apiKey: "AIzaSyBR-miv9ynJlJhDl7drinrRO-ZWWSnhk7U",
- authDomain: "taxi-control-jornadas.firebaseapp.com",
- projectId: "taxi-control-jornadas",
- storageBucket: "taxi-control-jornadas.firebasestorage.app",
- messagingSenderId: "1053255615663",
- appId: "1:1053255615663:web:cd9c4fa3177e1874dbc05a",
- measurementId: "G-Q0XLRXR734"
+ apiKey:"AIzaSyBR-miv9ynJlJhDl7drinrRO-ZWWSnhk7U",
+ authDomain:"taxi-control-jornadas.firebaseapp.com",
+ projectId:"taxi-control-jornadas",
+ storageBucket:"taxi-control-jornadas.firebasestorage.app",
+ messagingSenderId:"1053255615663",
+ appId:"1:1053255615663:web:cd9c4fa3177e1874dbc05a",
+ measurementId:"G-Q0XLRXR734"
 };
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore();
-const KEY='taxi_jornadas_v1';
-let shifts=JSON.parse(localStorage.getItem(KEY)||'[]'); let cloudReady=false; let syncing=false; let isAdmin=false;
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
-const today=()=>new Date().toISOString().slice(0,10);
-$('date').value=today();$('monthPick').value=today().slice(0,7);$('historyMonth').value=today().slice(0,7);
-function hours(a,b){if(!a||!b)return 0;let [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let mins=h2*60+m2-(h1*60+m1);if(mins<0)mins+=1440;return mins/60}
-function calc(){let r=+$('revenue').value||0, pct=(+$('share').value||0)/100, ex=+$('expense').value||0;let part=r*pct; $('hoursLive').textContent=hours($('start').value,$('end').value).toFixed(2).replace('.',',')+' h';$('shareLive').textContent=money(part);$('netLive').textContent=money(part-ex);$('ownerLive').textContent=money(r-part)}
-['revenue','tips','share','expense','fuel','start','end'].forEach(id=>$(id).addEventListener('input',calc));calc();
-function save(){localStorage.setItem(KEY,JSON.stringify(shifts)); if(cloudReady && auth.currentUser && !syncing){status('Guardando…');}}
-function status(t){$('cloudStatus').textContent=t}
-$('loginBtn').onclick=()=>auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value).catch(e=>status('Error de acceso: '+e.message));
-$('registerBtn').onclick=()=>auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value).catch(e=>status('Error creando cuenta: '+e.message));
-$('logoutBtn').onclick=()=>auth.signOut();
-auth.onAuthStateChanged(async user=>{cloudReady=false; if(user){isAdmin=user.email.toLowerCase()==='kevincumbicus23@gmail.com';$('loginBtn').classList.add('hidden');$('registerBtn').classList.add('hidden');$('logoutBtn').classList.remove('hidden');status('Conectado: '+user.email+' · '+(isAdmin?'Administrador':'Conductor'));try{if(isAdmin){let snap=await db.collection('jornadas').get();shifts=snap.docs.map(d=>({...d.data(),id:d.id}));localStorage.setItem(KEY,JSON.stringify(shifts));status('Todas las jornadas cargadas ✓');}else{shifts=[];status('Conductor: puedes añadir jornadas. No se muestran registros anteriores.');}cloudReady=true;render();}catch(e){status('No se pudo cargar: '+e.message)}}else{$('loginBtn').classList.remove('hidden');$('registerBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');cloudReady=false;isAdmin=false;status('Inicia sesión con tu cuenta.')}});
-$('shiftForm').addEventListener('submit',async e=>{e.preventDefault();let rev=+$('revenue').value||0,cash=+$('cash').value||0,card=+$('card').value||0,pct=+$('share').value||0,exp=+$('expense').value||0,fuel=+$('fuel').value||0,tips=+$('tips').value||0;let user=auth.currentUser;if(!user)return alert('Inicia sesión antes de guardar.');let item={date:$('date').value,license:$('license').value,driverName:$('driverName').value.trim(),shiftType:$('shiftType').value,start:$('start').value,end:$('end').value,revenue:rev,tips,cash,card,km:+$('km').value||0,fuel,expense:exp,share:pct,notes:$('notes').value,hours:hours($('start').value,$('end').value),driver:(rev+tips)*pct/100,net:(rev+tips)*pct/100-exp-fuel,owner:(rev+tips)-(rev+tips)*pct/100,createdBy:user.uid,createdByEmail:user.email};try{await db.collection('jornadas').add(item);if(isAdmin){let snap=await db.collection('jornadas').get();shifts=snap.docs.map(d=>({...d.data(),id:d.id}));render();}alert('Jornada guardada y sincronizada ✓');$('clearForm').click();}catch(err){alert('No se pudo guardar: '+err.message)}});
-$('clearForm').addEventListener('click',()=>{$('shiftForm').reset();$('date').value=today();$('start').value='07:00';$('end').value='15:00';$('share').value=40;calc()});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['registro','resumen','historial','datos'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab));render()});
-['monthPick','licensePick','historyMonth','historyLicense'].forEach(id=>$(id).addEventListener('change',render));
-function filtered(month,lic){return shifts.filter(s=>(!month||s.date.startsWith(month))&&(lic==='Todas'||!lic||s.license===lic)).sort((a,b)=>b.date.localeCompare(a.date))}
-function sum(arr,key){return arr.reduce((n,s)=>n+(+s[key]||0),0)}
-function render(){let arr=filtered($('monthPick').value,$('licensePick').value);$('summaryMetrics').innerHTML=[['Jornadas',arr.length],['Recaudación',money(sum(arr,'revenue'))],['Tu parte',money(sum(arr,'driver'))],['Beneficio tras gastos',money(sum(arr,'net'))],['Horas',sum(arr,'hours').toFixed(1)+' h'],['Gastos',money(sum(arr,'expense'))],['Kilómetros',sum(arr,'km').toLocaleString('es-ES')],['Parte propietario',money(sum(arr,'owner'))]].map(([l,v])=>`<div class="metric"><span>${l}</span><strong>${v}</strong></div>`).join('');
-let lic=['579','2423','Otro'];$('byLicense').innerHTML=lic.map(l=>{let a=arr.filter(s=>s.license===l);return `<div class="item"><div class="itemtop"><strong>Licencia ${l}</strong><span class="pill">${a.length} turnos</span></div><div class="sub">Recaudación ${money(sum(a,'revenue'))} · Tu parte ${money(sum(a,'driver'))} · Neto ${money(sum(a,'net'))} · ${sum(a,'hours').toFixed(1)} h</div></div>`}).join('');
-let hist=filtered($('historyMonth').value,$('historyLicense').value);$('historyList').innerHTML=hist.length?hist.map(s=>`<div class="item"><div class="itemtop"><strong>${s.date} · Licencia ${s.license} · ${esc(s.driverName||'')}</strong><span class="pill">${money(s.revenue)}</span></div><div class="sub">${s.shiftType||''} · ${s.start}–${s.end} · ${(+s.hours).toFixed(2)} h · Parte chófer ${money(s.driver)} · Neto ${money(s.net)}</div><div class="sub">Efectivo ${money(s.cash)} · Tarjeta ${money(s.card)} · Gasolina ${money(s.fuel)} · Propinas ${money(s.tips)} · Otros gastos ${money(s.expense)} · ${s.km||0} km</div>${s.notes?`<div class="sub">${esc(s.notes)}</div>`:''}${isAdmin?`<button class="btn danger" onclick="removeShift('${s.id}')">Eliminar jornada</button>`:''}</div>`).join(''):'<div class="empty">No hay jornadas en este filtro.</div>'}
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-window.removeShift=async id=>{if(!isAdmin)return;if(confirm('¿Eliminar esta jornada?')){await db.collection('jornadas').doc(String(id)).delete();shifts=shifts.filter(s=>s.id!==id);save();render()}}
-$('backup').onclick=()=>download('taxi-copia-'+today()+'.json',JSON.stringify(shifts,null,2),'application/json');
-$('csv').onclick=()=>{let cols=['date','license','driverName','shiftType','start','end','hours','revenue','tips','cash','card','km','fuel','expense','share','driver','net','owner','notes'];let lines=[cols.join(';'),...shifts.map(s=>cols.map(c=>'"'+String(s[c]??'').replace(/"/g,'""')+'"').join(';'))];download('taxi-jornadas-'+today()+'.csv','\ufeff'+lines.join('\n'),'text/csv;charset=utf-8')};
-function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-$('restore').onclick=()=>{let f=$('restoreFile').files[0];if(!f)return alert('Selecciona un archivo JSON.');let reader=new FileReader();reader.onload=()=>{try{let incoming=JSON.parse(reader.result);if(!Array.isArray(incoming))throw Error();if(confirm('¿Importar '+incoming.length+' jornadas? Se añadirán a los registros actuales.')){shifts=shifts.concat(incoming);save();render();alert('Copia importada')}}catch(e){alert('El archivo no es una copia válida.')}};reader.readAsText(f)};
-$('deleteAll').onclick=()=>{if(confirm('¿Seguro que quieres borrar TODAS las jornadas de este dispositivo?')){shifts=[];save();render();alert('Registros borrados')}};render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const appFB=initializeApp(firebaseConfig), auth=getAuth(appFB), db=getFirestore(appFB);
+const OWNER_EMAIL="kevincumbicus23@gmail.com";
+let current=null, allRecords=[], unsub=null;
+const $=id=>document.getElementById(id), euro=n=>Number(n||0).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const isOwner=()=>current?.email?.toLowerCase()===OWNER_EMAIL.toLowerCase();
+$("date").value=new Date().toISOString().slice(0,10);$("month").value=$("histMonth").value=new Date().toISOString().slice(0,7);
+function setMsg(id,msg,error=false){$(id).textContent=msg;$(id).className="status"+(error?" error":"")}
+$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){setMsg("authMsg",e.message,true)}};
+$("register").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);setMsg("authMsg","Cuenta creada. Ya puedes iniciar sesión.")}catch(e){setMsg("authMsg",e.message,true)}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{current=user;$("auth").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);$("tabs").classList.toggle("hidden",!user);$("logout").classList.toggle("hidden",!user);if(unsub){unsub();unsub=null}if(user){$("shiftFor").value=isOwner()?"Kevin":"Conductor";if(!isOwner()){$("shiftFor").disabled=true;$("worker").value=user.email;$("worker").readOnly=true;}else{$("shiftFor").disabled=false;$("worker").readOnly=false;}const q=query(collection(db,"jornadas"),orderBy("date","desc"));unsub=onSnapshot(q,snap=>{allRecords=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>isOwner()||r.uid===user.uid);render();},e=>setMsg("saveMsg",e.message,true));}});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["registro","resumen","historial"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));render();});
+function calc(){let st=$("start").value,en=$("end").value;let h=0;if(st&&en){let a=st.split(":").map(Number),b=en.split(":").map(Number);h=(b[0]*60+b[1]-a[0]*60-a[1])/60;if(h<0)h+=24;}let rev=+$("revenue").value,tips=+$("tips").value,ex=+$("fuel").value + +$("expense").value,part=rev*(+$("share").value)/100,ownerPart=rev*(+$("ownerShare").value)/100; $("hours").textContent=h.toFixed(2)+" h";$("workerPart").textContent=euro(part);$("expenses").textContent=euro(ex);$("net").textContent=euro(rev+tips-ex);return {hours:h,workerPart:part,ownerPart,expenses:ex,net:rev+tips-ex};}
+["start","end","revenue","tips","fuel","expense","share","ownerShare"].forEach(id=>$(id).addEventListener("input",calc));calc();
+$("form").onsubmit=async e=>{e.preventDefault();if(!current)return;let c=calc();let data={uid:current.uid,email:current.email,worker:$("worker").value.trim()||current.email,shiftFor:$("shiftFor").value,date:$("date").value,license:$("license").value,start:$("start").value,end:$("end").value,hours:c.hours,revenue:+$("revenue").value,tips:+$("tips").value,cash:+$("cash").value,card:+$("card").value,km:+$("km").value,fuel:+$("fuel").value,expense:+$("expense").value,share:+$("share").value,ownerShare:+$("ownerShare").value,workerPart:c.workerPart,ownerPart:c.ownerPart,totalExpenses:c.expenses,net:c.net,notes:$("notes").value,createdAt:Date.now()};try{await addDoc(collection(db,"jornadas"),data);setMsg("saveMsg","Jornada guardada y sincronizada.");$("form").reset();$("date").value=data.date;$("start").value="07:00";$("end").value="15:00";$("share").value=40;$("ownerShare").value=60;$("shiftFor").value=isOwner()?"Kevin":"Conductor";if(!isOwner())$("worker").value=current.email;calc();}catch(err){setMsg("saveMsg",err.message,true)}};
+$("clear").onclick=()=>{$("form").reset();$("date").value=new Date().toISOString().slice(0,10);$("start").value="07:00";$("end").value="15:00";$("share").value=40;calc()};
+$("month").onchange=render;$("sumLicense").onchange=render;$("histMonth").onchange=render;$("histLicense").onchange=render;
+function filtered(month,lic){let license=(lic||"").trim();return allRecords.filter(r=>(!month||r.date?.startsWith(month))&&(!license||String(r.license)===license));}
+function render(){let rs=filtered($("month").value,$("sumLicense").value);let total=k=>rs.reduce((s,r)=>s+(+r[k]||0),0);$("summaryMetrics").innerHTML=[["Jornadas",rs.length],["Recaudación",euro(total("revenue"))],["Propinas",euro(total("tips"))],["Gasolina",euro(total("fuel"))],["Otros gastos",euro(total("expense"))],["Parte trabajadores",euro(total("workerPart"))],["Parte propietario",euro(total("ownerPart"))],["Neto estimado",euro(total("net"))],["Kilómetros",total("km").toLocaleString("es-ES")]].map(([a,b])=>`<div class="metric"><small>${a}</small><strong>${b}</strong></div>`).join("");
+let hs=filtered($("histMonth").value,$("histLicense").value);$("historyList").innerHTML=hs.map(r=>`<article class="entry"><div class="entryhead"><span>${r.date} · Licencia ${r.license}</span><span class="tag">${r.shiftFor||"Jornada"}</span></div><p><b>${r.worker||"—"}</b> · ${r.start}–${r.end} (${(+r.hours||0).toFixed(1)} h)</p><p>Recaudación ${euro(r.revenue)} · Propinas ${euro(r.tips)} · Gasolina ${euro(r.fuel)} · Otros gastos ${euro(r.expense)}</p><p>Efectivo ${euro(r.cash)} · Tarjeta ${euro(r.card)} · Km ${r.km||0} · Parte trabajador ${euro(r.workerPart)} · Parte propietario ${euro(r.ownerPart)} · Neto ${euro(r.net)}</p><p>${r.notes||""}</p>${isOwner()?`<button class="btn danger" data-del="${r.id}">Eliminar</button>`:""}</article>`).join("")||"<p class='hint'>No hay jornadas para este filtro.</p>";document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("¿Eliminar esta jornada?"))await deleteDoc(doc(db,"jornadas",b.dataset.del));});}
 </script>
 </body></html>
