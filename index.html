@@ -110,8 +110,21 @@ $("closeMonthBtn").onclick=()=>{
  const fmt=n=>Number(n||0).toFixed(2).replace(".",",");
  const headers=["Día semana","Día","Total recaudado","Total debe (tarjetas)","Total km","Total abonados","Abonados y tarjetas","Total gasolina","Efectivo"];
  const csvRows=[["CIERRE MENSUAL TITULAR",month],["Recaudación total titular",fmt(totalRevenue)],["Total propinas",fmt(totalTips)],["Total tarjetas",fmt(totalCards)],["Total gasolina del mes",fmt(totalFuel)],["Efectivo acumulado antes de gasolina",fmt(cashBeforeFuel)],["BALANCE FINAL (efectivo menos gasolina)",fmt(finalBalance)],[""],headers,...rows,totals];
- const csv=csvRows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
- const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`Cierre_Titular_${month}.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const wb=XLSX.utils.book_new();
+ const ws=XLSX.utils.aoa_to_sheet(csvRows);
+ ws["!cols"]=[{wch:16},{wch:9},{wch:20},{wch:22},{wch:12},{wch:18},{wch:22},{wch:18},{wch:16}];
+ // Dar formato numérico a las columnas de importes y kilómetros
+ for(let R=0;R<ws["!ref"].split(":").length;R++){}
+ for(let r=8;r<csvRows.length;r++){
+   for(let c of [2,3,5,6,7,8]){
+     const cell=XLSX.utils.encode_cell({r,c});
+     if(ws[cell]&&typeof ws[cell].v==="number")ws[cell].z="#,##0.00";
+   }
+   const kmCell=XLSX.utils.encode_cell({r, c:4});
+   if(ws[kmCell]&&typeof ws[kmCell].v==="number")ws[kmCell].z="#,##0.0";
+ }
+ XLSX.utils.book_append_sheet(wb,ws,"Cierre mensual");
+ XLSX.writeFile(wb,`Cierre_Titular_${month}.xlsx`);
  $("closeMonthOutput").innerHTML=`<div class="card"><h3>Cierre de ${month}</h3><div class="metrics"><div class="metric"><small>Recaudación total Titular</small><strong>${euro(totalRevenue)}</strong></div><div class="metric"><small>Total propinas</small><strong>${euro(totalTips)}</strong></div><div class="metric"><small>Total tarjetas</small><strong>${euro(totalCards)}</strong></div><div class="metric"><small>Gasolina del mes</small><strong>${euro(totalFuel)}</strong></div><div class="metric"><small>Efectivo antes de gasolina</small><strong>${euro(cashBeforeFuel)}</strong></div><div class="metric"><small>Balance final menos gasolina</small><strong>${euro(finalBalance)}</strong></div></div><p class="hint">Se ha descargado la tabla mensual con todos los días y los totales. Solo incluye jornadas de Titular.</p></div>`;
 };
 
